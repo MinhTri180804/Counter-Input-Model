@@ -1,16 +1,14 @@
 <div class="counter__manager">
   <div class="counter__list">
     <app-counter
-      [counter]="firstCounter()"
-      (decrementEvent)="handleFirstCounterDecrement()"
-      (incrementEvent)="handleFirstCounterIncrement()"
+      [(counter)]="firstCounter"
+      (counterChange)="handleFirstCounterChanged($event)"
       nameCounter="Biến đếm 1"
     ></app-counter>
 
     <app-counter
-      [counter]="secondCounter()"
-      (decrementEvent)="handleSecondCounterDecrement()"
-      (incrementEvent)="handleSecondCounterIncrement()"
+      [(counter)]="secondCounter"
+      (counterChange)="handleSecondCounterChanged($event)"
       nameCounter="Biến đếm 2"
     ></app-counter>
   </div>

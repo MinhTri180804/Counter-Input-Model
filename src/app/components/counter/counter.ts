@@ -1,6 +1,13 @@
-import { Component, computed, effect, input, output } from '@angular/core';
-import { PlusIconComponent } from '../icons/plus-icon-component/plus-icon-component';
+import {
+  Component,
+  computed,
+  effect,
+  input,
+  model,
+  OnInit,
+} from '@angular/core';
 import { MinusIconComponent } from '../icons/minus-icon-component/minus-icon-component';
+import { PlusIconComponent } from '../icons/plus-icon-component/plus-icon-component';
 import { XIconComponent } from '../icons/x-icon-component/x-icon-component';
 
 @Component({
@@ -9,31 +16,27 @@ import { XIconComponent } from '../icons/x-icon-component/x-icon-component';
   templateUrl: './counter.html',
   styleUrl: './counter.css',
 })
-export class Counter {
+export class Counter implements OnInit {
+  nameCounter = input.required<string>();
+  counter = model.required<number>();
+
   constructor() {
     effect(() => {
-      console.log(
-        `Giá trị của ${this.nameCounter()} bị thay đổi - Giá trị hiện tại ${this.counter()}`
-      );
+      console.log(this.nameCounter() + ' - ' + this.counter());
     });
   }
-  nameCounter = input.required<string>();
-  counter = input.required<number, number>({
-    transform: (value) => {
-      return value >= 0 ? value : 0;
-    },
-  });
 
   doubleCounter = computed(() => this.counter() * 2);
 
-  incrementEvent = output<void>();
-  decrementEvent = output<void>();
-
   handleIncrement() {
-    this.incrementEvent.emit();
+    this.counter.update((previous) => previous + 1);
   }
 
   handleDecrement() {
-    this.decrementEvent.emit();
+    if (this.counter() > 0) {
+      this.counter.update((previous) => previous - 1);
+    }
   }
+
+  ngOnInit(): void {}
 }

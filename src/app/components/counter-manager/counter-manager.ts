@@ -11,33 +11,26 @@ export class CounterManager {
   firstCounter = signal<number>(0);
   secondCounter = signal<number>(0);
 
-  handleFirstCounterIncrement() {
-    this.firstCounter.update((previous) => previous + 1);
+  handleFirstCounterChanged(value: number) {
+    console.log('[Event][Subscribe] First counter Changed ' + value);
   }
 
-  handleFirstCounterDecrement() {
-    if (this.firstCounter() > 0) {
-      this.firstCounter.update((previous) => previous - 1);
-    }
-  }
-
-  handleSecondCounterIncrement() {
-    this.secondCounter.update((previous) => previous + 1);
-  }
-
-  handleSecondCounterDecrement() {
-    if (this.secondCounter() > 0) {
-      this.secondCounter.update((previous) => previous - 1);
-    }
+  handleSecondCounterChanged(value: number) {
+    console.log('[Event][Subscribe] Second counter Changed ' + value);
   }
 
   handleIncrementAll() {
-    this.handleFirstCounterIncrement();
-    this.handleSecondCounterIncrement();
+    this.firstCounter.update((previous) => previous + 1);
+    this.secondCounter.update((previous) => previous + 1);
   }
 
   handleDecrementAll() {
-    this.handleFirstCounterDecrement();
-    this.handleSecondCounterDecrement();
+    if (this.firstCounter() > 0) {
+      this.firstCounter.update((previous) => previous - 1);
+    }
+
+    if (this.secondCounter() > 0) {
+      this.secondCounter.update((previous) => previous - 1);
+    }
   }
 }
